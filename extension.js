@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Amgad Ezzat
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Hover Swipe Select — GNOME 46
+// Hover Swipe Select — GNOME 45–51
 //
 // In the Activities Overview, hover a window thumbnail with the touchpad and
 // do a 3-finger swipe DOWN to select/focus that window (macOS-style), instead
@@ -27,17 +27,17 @@
 // swipe does NOT begin over a window, we don't interfere at all and GNOME's default
 // behaviour (down = leave overview, up = app grid) is untouched.
 //
-// Compatibility (verified against GNOME Shell 45 → 50 source)
+// Compatibility (verified against GNOME Shell 45 → 51 source)
 // ----------------------------------------------------------
 // - Main.overview._swipeTracker (the vertical overview SwipeTracker), its `enabled`
-//   property, and the `enabled`→touchpad-gesture binding exist in all of 45-50, so
+//   property, and the `enabled`→touchpad-gesture binding exist in all of 45-51, so
 //   `_swipeTracker.enabled = false` reliably silences it everywhere.
 // - WindowPreview.metaWindow, get_gesture_motion_delta_unaccelerated (with a plain
 //   get_gesture_motion_delta fallback), and Main.activateWindow are stable across
-//   all six releases.
+//   all seven releases.
 // - On 45-48 the shell listens on `global.stage` "captured-event::touchpad"; on
-//   49-50 it moved to "event::touchpad" (bubble phase). Our handler stays on the
-//   stage's capture phase, which always runs first, so on 49-50 we also win the
+//   49-51 it moved to "event::touchpad" (bubble phase). Our handler stays on the
+//   stage's capture phase, which always runs first, so on 49-51 we also win the
 //   race outright — and disabling the tracker remains a valid safety net regardless.
 
 import Clutter from 'gi://Clutter';
